@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeClick</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🛡 SafeClick</div>
+</nav>
+
+<div class="hero">
+    <h1>Is this link <span class="highlight">safe?</span></h1>
+    <p>Analyze URLs for phishing indicators and suspicious redirects.</p>
+
+    <div class="input-group">
+        <input type="text" id="urlInput" placeholder="https://example.com/suspicious-link">
+        <button onclick="scanURL()">Scan</button>
+        <button onclick="startQR()">Scan QR</button>
+    </div>
+</div>
+
+<div id="qr-reader" style="width:300px; margin:auto; display:none;"></div>
+
+<div id="result-section" class="hidden">
+    <div class="meter">
+        <div id="risk-bar"></div>
+        <span id="risk-percentage"></span>
+    </div>
+
+    <div id="summary"></div>
+
+    <button id="details-btn" onclick="toggleDetails()">View Full Details</button>
+    <div id="full-details" class="hidden"></div>
+
+    <button id="report-btn" class="hidden" onclick="reportURL()">Report</button>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
